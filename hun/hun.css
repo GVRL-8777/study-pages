@@ -1,0 +1,81 @@
+/* 헌법 교과서 — 경제학 교과서(tb.css)와 같은 틀, 수식 대신 조문·판례·지문 */
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--mut:#6b6b70;--line:rgba(120,120,130,.28);--acc:#7a1f2b;--acc2:#1f4f7a;--ul:#c98a00}
+[data-theme="dark"]{--bg:#16171a;--fg:#e6e6e8;--mut:#a0a0a8;--line:rgba(200,200,210,.2);--acc:#e07a86;--acc2:#7fb0e0;--ul:#f0b840}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--fg:#e6e6e8;--mut:#a0a0a8;--line:rgba(200,200,210,.2);--acc:#e07a86;--acc2:#7fb0e0;--ul:#f0b840}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.72 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+a{color:var(--acc2)}
+header.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px max(16px,3vw);background:var(--bg);border-bottom:1px solid var(--line);font-size:.92em}
+header.top b{color:var(--acc)}
+header.top nav{display:flex;gap:12px;flex-wrap:wrap}
+header.top label{display:flex;gap:6px;align-items:center;color:var(--mut)}
+header.top input{width:3em;font:inherit;background:transparent;color:inherit;border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+nav.side input{background:transparent;color:inherit;border:1px solid var(--line);border-radius:4px}
+header.top button{font:inherit;padding:2px 10px;border:1px solid var(--line);border-radius:14px;background:transparent;color:inherit;cursor:pointer}
+header.top button[aria-pressed="true"]{background:var(--ul);color:#000;border-color:var(--ul)}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;max-width:1260px;margin:0 auto;padding:0 max(16px,2vw)}
+main{min-width:0;max-width:900px;padding-bottom:80px}
+nav.side{position:sticky;top:52px;align-self:start;max-height:calc(100vh - 64px);overflow:auto;font-size:.86em;line-height:1.45;padding:10px 0}
+nav.side a{display:block;color:inherit;text-decoration:none;padding:2px 0 2px calc(var(--lv,0)*12px);opacity:.8}
+nav.side a:hover,nav.side a.on{opacity:1;font-weight:600}
+nav.side input{width:100%;margin:0 0 8px;padding:4px 6px;font:inherit}
+@media (max-width:900px){.layout{grid-template-columns:1fr}nav.side{position:static;max-height:none}}
+h1{font-size:clamp(1.7em,4vw,2.3em);line-height:1.15;letter-spacing:-.02em;margin:28px 0 6px}
+h2{font-size:1.45em;margin:42px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--acc)}
+h3{font-size:1.18em;margin:28px 0 8px}
+h4{font-size:1.02em;margin:20px 0 6px}
+h2,h3,h4{scroll-margin-top:60px}
+.meta{color:var(--mut);font-size:.9em}
+.aside{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:14px 0}
+.aside>b:first-child{display:block;color:var(--acc)}
+table{border-collapse:collapse;margin:10px 0;font-size:.94em}
+td,th{border:1px solid var(--line);padding:5px 9px;vertical-align:top;text-align:left}
+th{background:rgba(127,127,127,.08)}
+.tw{overflow-x:auto}
+/* 밑줄(교재에서 강사가 친 핵심) */
+u.k{text-decoration:none;background:linear-gradient(transparent 62%,rgba(201,138,0,.32) 62%);border-bottom:1.5px solid var(--ul)}
+body.blank u.k{color:transparent;background:rgba(127,127,127,.18);border-bottom-color:var(--mut);cursor:pointer;border-radius:3px}
+body.blank u.k.show{color:inherit;background:rgba(201,138,0,.22)}
+/* 조문 */
+.law{border-left:4px solid var(--acc);background:rgba(122,31,43,.05);padding:8px 14px;margin:12px 0;border-radius:0 6px 6px 0}
+.law>b:first-child{color:var(--acc);margin-right:6px}
+/* 판례 */
+.case{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+.case .ch{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:.9em;color:var(--mut);margin-bottom:4px}
+.case .ch b{color:var(--fg)}
+.r{display:inline-block;font-size:.82em;font-weight:700;padding:0 8px;border-radius:10px;border:1px solid currentColor}
+.r.wh{color:#c0392b}.r.hh{color:#1e7d4f}.r.bh{color:#b9770e}.r.gh{color:#6c5ce7}.r.etc{color:var(--mut)}
+/* 강의·시험·함정·생략 */
+.lec{border-left:3px solid #6b8fd6;padding:4px 12px;margin:10px 0;background:rgba(107,143,214,.07)}
+.lec>b:first-child{display:block;font-size:.85em;color:#4a6fb5}
+.exam{border-left:3px solid #e0a800;padding:6px 12px;margin:12px 0;background:rgba(224,168,0,.08)}
+.exam>b:first-child{color:#b08400}
+.trap{border-left:3px solid #d9534f;padding:6px 12px;margin:12px 0;background:rgba(217,83,79,.07)}
+.trap>b:first-child{color:#c9302c}
+.star{color:#e0a800;font-size:.9em;letter-spacing:-1px;margin-right:4px}
+details.low{border:1px dashed var(--line);border-radius:6px;padding:2px 12px;margin:10px 0;color:var(--mut)}
+details.low>summary{cursor:pointer;font-size:.9em}
+details.low[open]{color:var(--fg)}
+a.ts{font-size:.82em;margin-left:4px;white-space:nowrap}
+a.ts:before{content:"▶ "}
+/* O/X 지문 */
+.oxset{border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:16px 0}
+.oxset>b:first-child{display:block;color:var(--acc2);margin:4px 0}
+.ox{border-top:1px dashed var(--line);padding:8px 0}
+.ox:first-of-type{border-top:0}
+.ox .q{margin:0}
+.ox .btn{display:inline-flex;gap:6px;margin-top:4px}
+.ox .btn button{font:inherit;font-weight:700;width:2.4em;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+.ox .exp{display:none;margin-top:4px;font-size:.93em;padding:4px 10px;border-radius:6px}
+.ox.done .exp{display:block}
+.ox.ok .exp{background:rgba(30,125,79,.1)}
+.ox.ng .exp{background:rgba(192,57,43,.1)}
+.ox .res{font-weight:700;margin-left:8px}
+.ox.ok .res{color:#1e7d4f}.ox.ng .res{color:#c0392b}
+.oxscore{font-size:.88em;color:var(--mut)}
+.mut{color:var(--mut);font-size:.92em}
+.warn{border-left:3px solid #8e44ad;padding:4px 12px;margin:10px 0;background:rgba(142,68,173,.06);font-size:.94em}
+/* 목차 */
+.toc li{margin:6px 0}
+.toc .pg{color:var(--mut);font-size:.88em;margin-left:6px}

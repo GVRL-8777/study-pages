@@ -1,0 +1,21 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>헌법 교과서 — 평등권</title></head>
+<body style="font:16px/1.6 system-ui,sans-serif;padding:24px;color:#222;background:#fff"><p id="dpm">불러오는 중…</p>
+<script>
+(async()=>{const m=document.getElementById('dpm');
+try{let h=location.hash,k=null;const g=h.match(/[#&]k=([A-Za-z0-9_-]+)/);
+if(g){k=g[1];try{localStorage.setItem('dp_k',k)}catch(e){}
+const rest=h.slice(1).split('&').filter(x=>!x.startsWith('k=')).join('&');
+history.replaceState(null,'',location.pathname+location.search+(rest?'#'+rest:''));}
+else{try{k=localStorage.getItem('dp_k')}catch(e){}}
+if(!k){m.textContent='처음에는 받은 링크 전체(# 뒤까지)로 열어야 한다. 한 번 열면 이 브라우저가 기억한다.';return}
+const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const r=await fetch('H22.bin',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);
+const b=new Uint8Array(await r.arrayBuffer());
+const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));
+const txt=await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+document.open();document.write(txt);document.close();
+if(location.hash)setTimeout(()=>{const e=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(e)e.scrollIntoView()},80);
+}catch(e){m.textContent='열 수 없다. 링크의 열쇠가 다르거나 브라우저가 오래됐다. ('+(e.name||'')+' '+(e.message||'')+')'}})();
+</script></body></html>
