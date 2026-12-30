@@ -20,10 +20,11 @@
     const a = acct();
     document.querySelectorAll('a.ts[data-v][data-t]').forEach(n => {
       const v = V[n.dataset.v], t = parseInt(n.dataset.t, 10);
-      n.textContent = n.dataset.v + '강 ' + fmt(t);
+      const lab = n.dataset.v.endsWith('m') ? n.dataset.v.slice(0, -1) + '강 합본 ' : n.dataset.v + '강 ';
+      n.textContent = lab + fmt(t);
       if (!v) return;
       n.href = 'https://drive.google.com/file/d/' + v + '/view?t=' + t + (a !== '' ? '&authuser=' + encodeURIComponent(a) : '');
-      n.target = 'lecvideo'; n.rel = 'noopener'; n.title = n.dataset.v + '강 ' + fmt(t) + ' 부터 재생 (새 창)';
+      n.target = 'lecvideo'; n.rel = 'noopener'; n.title = lab + fmt(t) + ' 부터 재생 (새 창)';
     });
   }
   function acctBox() {
